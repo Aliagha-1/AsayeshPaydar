@@ -1,0 +1,1525 @@
+/* ========== متغیرها ========== */
+:root {
+  --primary: #00a86b;
+  --primary-dark: #008f5b;
+  --primary-light: #e8f5e9;
+  --secondary: #ffb347;
+  --secondary-light: #fff3e0;
+  --danger: #ff6b6b;
+  --danger-dark: #e74c3c;
+  --success: #4caf50;
+  --warning: #ff9800;
+  --info: #2196f3;
+  --dark: #1e1e1e;
+  --dark-secondary: #2d2d2d;
+  --light: #f8f9fa;
+  --gray: #4a5568;
+  --gray-light: #e2e8f0;
+  --gray-dark: #2d3748;
+  --white: #ffffff;
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 4px 12px rgba(0, 168, 107, 0.15);
+  --shadow-strong: 0 5px 15px rgba(0, 0, 0, 0.08);
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+  --transition: all 0.2s ease;
+}
+
+/* ========== حالت تاریک ========== */
+.dark-mode {
+  --light: #1a1a1a;
+  --dark: #ffffff;
+  --gray: #a0aec0;
+  --gray-light: #2d3748;
+  --text-primary: #f7fafc;
+  --text-secondary: #cbd5e0;
+  --text-muted: #a0aec0;
+  --white: #2d2d2d;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-hover: 0 4px 12px rgba(0, 168, 107, 0.25);
+  --shadow-strong: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* ========== اسکرول‌بار سفارشی ========== */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-light);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* ========== صفحه لاگین ========== */
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  padding: 12px;
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+.login-container {
+  background: var(--white);
+  border-radius: var(--border-radius-lg);
+  padding: 28px 24px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: var(--shadow-strong);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.login-header i {
+  font-size: 48px;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.login-header h2 {
+  color: var(--primary);
+  font-size: 1.3rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.login-container .form-group {
+  margin-bottom: 16px;
+}
+
+.login-container .form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.login-container .form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gray-light);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  background: var(--white);
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+.login-container .form-group input:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 168, 107, 0.1);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 8px;
+}
+
+.login-btn:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 168, 107, 0.2);
+}
+
+.login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========== پنل اصلی ========== */
+.admin-panel {
+  display: flex;
+  min-height: 100vh;
+  background: var(--light);
+  color: var(--text-primary);
+  position: relative;
+  overflow-x: hidden;
+  width: 100%;
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+/* ========== هدر ========== */
+.admin-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  box-shadow: var(--shadow);
+  z-index: 100;
+  border-bottom: 1px solid var(--gray-light);
+  box-sizing: border-box;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--primary);
+  cursor: pointer;
+  transition: var(--transition);
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.menu-toggle:hover {
+  background: var(--primary-light);
+}
+
+.header-left i {
+  font-size: 28px;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.header-left h1 {
+  font-size: 1.2rem;
+  color: var(--primary);
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.admin-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: var(--primary-light);
+  border-radius: 30px;
+  flex-shrink: 0;
+}
+
+.admin-info i {
+  font-size: 16px;
+  color: var(--primary);
+}
+
+.admin-info div {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-name {
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.admin-role {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: var(--danger);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.logout-btn:hover {
+  background: var(--danger-dark);
+  transform: scale(1.02);
+}
+
+.logout-btn i {
+  font-size: 0.9rem;
+}
+
+/* ========== منوی موبایل ========== */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 60px;
+  left: -100%;
+  width: 240px;
+  height: calc(100vh - 60px);
+  background: var(--white);
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+  z-index: 99;
+  padding: 16px 0;
+  transition: left 0.3s ease;
+  overflow-y: auto;
+}
+
+.mobile-menu.open {
+  left: 0;
+}
+
+.mobile-menu button {
+  width: 100%;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-primary);
+  text-align: right;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.mobile-menu button i {
+  width: 20px;
+  color: var(--primary);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.mobile-menu button:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* ========== نوار کناری ========== */
+.admin-sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 210px;
+  height: calc(100vh - 60px);
+  background: var(--white);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.03);
+  overflow-y: auto;
+  z-index: 90;
+  border-left: 1px solid var(--gray-light);
+  padding: 16px 0;
+}
+
+.sidebar-category {
+  padding: 16px 16px 8px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-item {
+  width: 100%;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-secondary);
+  text-align: right;
+  position: relative;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.sidebar-item i {
+  width: 20px;
+  color: var(--primary);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.sidebar-item span {
+  flex: 1;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-item .badge {
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 2px 6px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  min-width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sidebar-item:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.sidebar-item.active {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.sidebar-item.active i {
+  color: var(--white);
+}
+
+.sidebar-item.active::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--secondary);
+  border-radius: 0 3px 3px 0;
+}
+
+.sidebar-item.active .badge {
+  background: var(--white);
+  color: var(--primary);
+}
+
+/* ========== محتوای اصلی ========== */
+.admin-content {
+  margin-right: 0;
+  margin-top: 60px;
+  padding: 20px;
+  width: calc(100% - 210px);
+  margin-left: 210px;
+  min-height: calc(100vh - 60px);
+  background: var(--light);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ========== لودینگ ========== */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 12px;
+  color: var(--primary);
+}
+
+.loading i {
+  font-size: 32px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========== داشبورد ========== */
+.dashboard h2 {
+  color: var(--primary);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border: 1px solid var(--gray-light);
+  min-width: 0;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary);
+}
+
+.stat-card i {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.stat-card.primary i { background: #e3f2fd; color: #1976d2; }
+.stat-card.success i { background: var(--primary-light); color: var(--primary); }
+.stat-card.warning i { background: var(--secondary-light); color: var(--secondary); }
+.stat-card.info i { background: #e1f5fe; color: #0288d1; }
+
+.stat-card div {
+  flex: 1;
+  min-width: 0;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ========== چارت ========== */
+.chart-container {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-light);
+}
+
+.chart-container h3 {
+  color: var(--primary);
+  margin: 0 0 15px;
+  font-size: 1.1rem;
+}
+
+.chart-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chart-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-bar-label {
+  width: 100px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart-bar-container {
+  flex: 1;
+  height: 28px;
+  background: var(--gray-light);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  transition: width 0.3s ease;
+}
+
+.chart-bar-value {
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* ========== آخرین فعالیت‌ها ========== */
+.recent-activities {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-light);
+}
+
+.recent-activities h3 {
+  color: var(--primary);
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+}
+
+.activities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-item i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.activity-item div {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-item p {
+  margin: 0 0 3px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activity-item small {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+}
+
+/* ========== پرامپت چت بات ========== */
+.chat-prompt-section {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-light);
+}
+
+.chat-prompt-section h2 {
+  color: var(--primary);
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+}
+
+.prompt-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.prompt-editor textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--gray-light);
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  background: var(--white);
+  color: var(--text-primary);
+  resize: vertical;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.prompt-editor textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 168, 107, 0.1);
+}
+
+.save-prompt-btn {
+  padding: 10px 20px;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition);
+  width: fit-content;
+}
+
+.save-prompt-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 168, 107, 0.2);
+}
+
+/* ========== مدیریت کالکشن ========== */
+.collection-management {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-light);
+}
+
+.collection-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.collection-header h2 {
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.add-btn {
+  padding: 8px 16px;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.add-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 168, 107, 0.2);
+}
+
+/* ========== نوار جستجو ========== */
+.search-bar {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.search-bar i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 10px 35px 10px 12px;
+  border: 1px solid var(--gray-light);
+  border-radius: 30px;
+  font-size: 0.85rem;
+  transition: var(--transition);
+  background: var(--white);
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+.search-bar input:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 168, 107, 0.1);
+}
+
+/* ========== جداول ========== */
+.table-responsive {
+  overflow-x: auto;
+  overflow-y: auto;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--gray-light);
+  max-height: 500px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+  table-layout: fixed;
+}
+
+.items-table th {
+  background: var(--primary-light);
+  padding: 10px 8px;
+  text-align: right;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.items-table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--gray-light);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.items-table tr:hover td {
+  background: var(--primary-light);
+}
+
+.item-id {
+  font-family: monospace;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+}
+
+.item-title {
+  font-weight: 500;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-badge.active {
+  background: var(--success);
+  color: var(--white);
+}
+
+.status-badge.inactive {
+  background: var(--gray-light);
+  color: var(--text-secondary);
+}
+
+.fields-list {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  max-width: 150px;
+}
+
+.field-tag {
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.6rem;
+  white-space: nowrap;
+  cursor: default;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.field-tag.more {
+  background: var(--gray-light);
+  color: var(--text-muted);
+}
+
+.action-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+  margin: 0 2px;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.action-btn.edit {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.action-btn.edit:hover {
+  background: var(--primary);
+  color: var(--white);
+  transform: scale(1.05);
+}
+
+.action-btn.delete {
+  background: #ffebee;
+  color: var(--danger);
+}
+
+.action-btn.delete:hover {
+  background: var(--danger);
+  color: var(--white);
+  transform: scale(1.05);
+}
+
+/* ========== مودال ========== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 15px;
+  backdrop-filter: blur(3px);
+}
+
+.modal-content {
+  background: var(--white);
+  border-radius: var(--border-radius-lg);
+  width: 100%;
+  max-width: 550px;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: modalSlide 0.2s ease;
+  box-shadow: var(--shadow-strong);
+}
+
+.modal-content.large {
+  max-width: 650px;
+}
+
+@keyframes modalSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--gray-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: var(--white);
+  border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+  z-index: 10;
+}
+
+.modal-header h3 {
+  color: var(--primary);
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: var(--transition);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.close-btn:hover {
+  background: var(--danger);
+  color: var(--white);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+/* ========== فرم‌ها ========== */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.form-group .required {
+  color: var(--danger);
+  margin-right: 3px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gray-light);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  background: var(--white);
+  color: var(--text-primary);
+  font-family: 'Vazirmatn', sans-serif;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 168, 107, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-group.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-group.checkbox label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.form-group.checkbox input {
+  width: auto;
+  margin: 0;
+}
+
+.form-group h4 {
+  color: var(--primary);
+  margin: 20px 0 10px;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--gray-light);
+  padding-bottom: 5px;
+}
+
+/* ========== پیش‌نمایش تصاویر ========== */
+.image-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.image-preview img {
+  max-width: 80px;
+  max-height: 80px;
+  border-radius: 6px;
+  border: 1px solid var(--gray-light);
+  object-fit: cover;
+}
+
+/* ========== دکمه‌های فرم ========== */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.submit-btn {
+  flex: 1;
+  padding: 12px;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.submit-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 168, 107, 0.2);
+}
+
+.cancel-btn {
+  flex: 1;
+  padding: 12px;
+  background: var(--gray-light);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.cancel-btn:hover {
+  background: var(--gray);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* ========== ریسپانسیو ========== */
+@media (max-width: 1024px) {
+  .admin-sidebar {
+    width: 190px;
+  }
+  
+  .admin-content {
+    width: calc(100% - 190px);
+    margin-left: 190px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+  
+  .admin-sidebar {
+    display: none;
+  }
+  
+  .admin-content {
+    width: 100%;
+    margin-left: 0;
+    padding: 15px;
+  }
+  
+  .mobile-menu {
+    display: block;
+  }
+  
+  .header-left h1 {
+    display: none;
+  }
+  
+  .admin-info {
+    display: none;
+  }
+  
+  .logout-btn span {
+    display: none;
+  }
+  
+  .logout-btn {
+    padding: 8px;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    justify-content: center;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  
+  .stat-card {
+    padding: 12px;
+  }
+  
+  .stat-card i {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+  
+  .stat-value {
+    font-size: 1.2rem;
+  }
+  
+  .collection-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .add-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .modal-content {
+    margin: 10px;
+  }
+  
+  .chart-bar-label {
+    width: 70px;
+    font-size: 0.7rem;
+  }
+  
+  .chart-bar-container {
+    height: 24px;
+  }
+  
+  .activity-item p {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-content {
+    padding: 12px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard h2 {
+    font-size: 1.1rem;
+  }
+  
+  .collection-header h2 {
+    font-size: 1rem;
+  }
+  
+  .search-bar input {
+    padding: 8px 30px 8px 10px;
+    font-size: 0.8rem;
+  }
+  
+  .modal-header {
+    padding: 12px 15px;
+  }
+  
+  .modal-body {
+    padding: 15px;
+  }
+  
+  .modal-header h3 {
+    font-size: 0.95rem;
+  }
+  
+  .form-group label {
+    font-size: 0.8rem;
+  }
+  
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .submit-btn,
+  .cancel-btn {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+  
+  .items-table {
+    min-width: 700px;
+  }
+  
+  .item-title {
+    max-width: 100px;
+  }
+  
+  .fields-list {
+    max-width: 100px;
+  }
+  
+  .chart-bar-label {
+    width: 60px;
+    font-size: 0.65rem;
+  }
+  
+  .chart-bar-value {
+    font-size: 0.6rem;
+  }
+}
+
+/* ========== حالت تاریک ========== */
+.dark-mode .admin-header,
+.dark-mode .admin-sidebar,
+.dark-mode .mobile-menu,
+.dark-mode .stat-card,
+.dark-mode .chart-container,
+.dark-mode .recent-activities,
+.dark-mode .collection-management,
+.dark-mode .modal-content {
+  background: var(--dark-secondary);
+  border-color: var(--gray-dark);
+}
+
+.dark-mode .admin-header {
+  border-bottom-color: var(--gray-dark);
+}
+
+.dark-mode .admin-sidebar {
+  border-left-color: var(--gray-dark);
+}
+
+.dark-mode .stat-value {
+  color: var(--text-primary);
+}
+
+.dark-mode .items-table th {
+  background: var(--gray-dark);
+  color: var(--primary);
+}
+
+.dark-mode .items-table td {
+  border-bottom-color: var(--gray-dark);
+  color: var(--text-primary);
+}
+
+.dark-mode .items-table tr:hover td {
+  background: var(--gray-dark);
+}
+
+.dark-mode .search-bar input {
+  background: var(--dark-secondary);
+  border-color: var(--gray-dark);
+  color: var(--text-primary);
+}
+
+.dark-mode .form-group input,
+.dark-mode .form-group select,
+.dark-mode .form-group textarea {
+  background: var(--dark-secondary);
+  border-color: var(--gray-dark);
+  color: var(--text-primary);
+}
+
+.dark-mode .action-btn.edit {
+  background: var(--gray-dark);
+  color: var(--primary);
+}
+
+.dark-mode .action-btn.delete {
+  background: var(--gray-dark);
+  color: var(--danger);
+}
+
+.dark-mode .activity-item {
+  border-bottom-color: var(--gray-dark);
+}
+
+.dark-mode .activity-item i {
+  background: var(--gray-dark);
+}
+
+.dark-mode .admin-info {
+  background: var(--gray-dark);
+}
+
+.dark-mode .login-container {
+  background: var(--dark-secondary);
+}
+
+.dark-mode .login-header i {
+  color: var(--primary);
+}
+
+.dark-mode .login-header h2 {
+  color: var(--primary);
+}
+
+.dark-mode .field-tag {
+  background: var(--gray-dark);
+}
+
+.dark-mode .chart-bar-container {
+  background: var(--gray-dark);
+}
+
+.dark-mode .status-badge.inactive {
+  background: var(--gray-dark);
+  color: var(--text-secondary);
+}
+
+.dark-mode .modal-header {
+  background: var(--dark-secondary);
+  border-bottom-color: var(--gray-dark);
+}
+
+.dark-mode .chart-bar-fill {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}

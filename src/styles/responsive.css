@@ -1,0 +1,102 @@
+/* ========== ریسپانسیو کلی ========== */
+@media (max-width: 1200px) {
+  .container {
+    max-width: 1140px;
+  }
+}
+
+@media (max-width: 992px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    max-width: 720px;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    max-width: 540px;
+  }
+}
+
+/* ========== اصلاح حاشیه صفحات ========== */
+@media (max-width: 768px) {
+  .main-content {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+/* ========== ریسپانسیو مودال‌ها ========== */
+@media (max-width: 768px) {
+  .modal-content {
+    width: calc(100% - 30px);
+    margin: 0 auto;
+  }
+}
+
+/* ========== ریسپانسیو فرم‌ها ========== */
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* ========== ریسپانسیو جداول ========== */
+@media (max-width: 768px) {
+  .table-responsive {
+    overflow-x: auto;
+  }
+}
+
+/* ========== ریسپانسیو اسلایدرها ========== */
+@media (max-width: 768px) {
+  .products-slide,
+  .projects-slide,
+  .systems-slide {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .products-slide,
+  .projects-slide,
+  .systems-slide {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========== ریسپانسیو کارت‌ها ========== */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========== ریسپانسیو چت بات ========== */
+@media (max-width: 768px) {
+  .chat-window {
+    width: 320px;
+    height: 450px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-window {
+    width: calc(100vw - 40px);
+    height: 480px;
+    bottom: 80px;
+    right: 10px;
+  }
+}

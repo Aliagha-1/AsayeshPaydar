@@ -1,0 +1,871 @@
+/* ========== متغیرها ========== */
+:root {
+  --primary: #00a86b;
+  --primary-dark: #008f5b;
+  --primary-light: #e8f5e9;
+  --secondary: #ffb347;
+  --secondary-light: #fff3e0;
+  --danger: #ff6b6b;
+  --success: #4caf50;
+  --warning: #ff9800;
+  --info: #2196f3;
+  --dark: #1e1e1e;
+  --dark-secondary: #2d2d2d;
+  --light: #f8f9fa;
+  --gray: #4a5568;
+  --gray-light: #e2e8f0;
+  --gray-dark: #2d3748;
+  --white: #ffffff;
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 15px 40px rgba(0, 168, 107, 0.15);
+  --border-radius: 24px;
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ========== حالت تاریک ========== */
+.dark-mode {
+  --light: #1a1a1a;
+  --dark: #ffffff;
+  --gray: #a0aec0;
+  --gray-light: #2d3748;
+  --text-primary: #f7fafc;
+  --text-secondary: #cbd5e0;
+  --text-muted: #a0aec0;
+  --white: #2d2d2d;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== صفحه اصلی ========== */
+.about-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  min-height: 100vh;
+  background: var(--light);
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+/* ========== عنوان صفحه ========== */
+.about-page h1 {
+  color: var(--primary);
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+}
+
+.about-page h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  right: 0;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: 2px;
+}
+
+.about-page h1 i {
+  background: var(--primary-light);
+  padding: 15px;
+  border-radius: 50%;
+  color: var(--primary);
+  font-size: 1.8rem;
+  box-shadow: 0 5px 15px rgba(0, 168, 107, 0.2);
+}
+
+/* ========== تب‌ها ========== */
+.about-tabs {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 40px;
+  background: var(--white);
+  padding: 10px;
+  border-radius: 50px;
+  box-shadow: var(--shadow);
+  width: fit-content;
+}
+
+.tab-btn {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  background: transparent;
+}
+
+.tab-btn i {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: var(--white);
+  box-shadow: 0 5px 15px rgba(0, 168, 107, 0.3);
+}
+
+.tab-btn.active i {
+  color: var(--white);
+}
+
+.tab-btn:hover:not(.active) {
+  background: var(--gray-light);
+  color: var(--primary);
+}
+
+.tab-btn:hover:not(.active) i {
+  color: var(--primary);
+}
+
+/* ========== تب شرکت ========== */
+.company-tab {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* هدر شرکت */
+.company-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.company-logo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+}
+
+.company-header h2 {
+  color: var(--primary);
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.company-sub {
+  color: var(--secondary);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* توضیحات شرکت */
+.company-description {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 40px;
+  margin-bottom: 50px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.company-description::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(135deg, var(--primary-light), transparent);
+  border-radius: 50%;
+  transform: translate(50%, -50%);
+}
+
+.company-description p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+  margin-bottom: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.company-meta {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  font-size: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.company-meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-light);
+  padding: 10px 20px;
+  border-radius: 40px;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.company-meta i {
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+/* ========== آمار ========== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  padding: 30px 20px;
+  border-radius: var(--border-radius);
+  text-align: center;
+  box-shadow: 0 15px 30px rgba(0, 168, 107, 0.25);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 40px rgba(0, 168, 107, 0.35);
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-card i {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 1;
+  color: var(--white);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.stat-number {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 10px 0 5px;
+  position: relative;
+  z-index: 1;
+  color: var(--white);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.stat-label {
+  font-size: 1rem;
+  opacity: 0.95;
+  position: relative;
+  z-index: 1;
+  color: var(--white);
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* ماموریت و چشم‌انداز */
+.mission-vision {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.mission-card, .vision-card {
+  background: var(--white);
+  padding: 35px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: var(--transition);
+  border: 1px solid var(--gray-light);
+}
+
+.mission-card:hover, .vision-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-hover);
+}
+
+.mission-card i, .vision-card i {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.mission-card h3, .vision-card h3 {
+  color: var(--primary);
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.mission-card p, .vision-card p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+/* ارزش‌ها */
+.values-section {
+  margin-bottom: 50px;
+}
+
+.values-section h3 {
+  color: var(--primary);
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.value-card {
+  background: var(--white);
+  padding: 30px 20px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: var(--transition);
+  border: 1px solid var(--gray-light);
+}
+
+.value-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-hover);
+}
+
+.value-card i {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.value-card h4 {
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.value-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ========== تب برنامه‌نویس ========== */
+.developer-tab {
+  animation: fadeIn 0.5s ease;
+}
+
+.developer-card {
+  background: var(--white);
+  border-radius: 40px;
+  padding: 50px;
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  border: 1px solid var(--gray-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.developer-card::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, var(--primary-light), transparent);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.developer-card::after {
+  content: '';
+  position: absolute;
+  bottom: -50px;
+  left: -50px;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, var(--secondary-light), transparent);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+/* آواتار برنامه‌نویس */
+.developer-avatar {
+  width: 250px;
+  height: 250px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120px;
+  color: var(--white);
+  box-shadow: 0 20px 40px rgba(0, 168, 107, 0.3);
+  position: relative;
+  z-index: 1;
+  border: 5px solid var(--white);
+  transition: var(--transition);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.developer-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.developer-card:hover .developer-avatar {
+  transform: scale(1.02) rotate(5deg);
+  box-shadow: 0 30px 60px rgba(0, 168, 107, 0.4);
+}
+
+/* اطلاعات برنامه‌نویس */
+.developer-info {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.developer-info h2 {
+  color: var(--primary);
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.developer-role {
+  color: var(--secondary);
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--secondary-light);
+  padding: 8px 20px;
+  border-radius: 40px;
+  width: fit-content;
+}
+
+.developer-role i {
+  font-size: 1rem;
+  color: var(--secondary);
+}
+
+.developer-bio {
+  background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+  padding: 25px 30px;
+  border-radius: 30px;
+  margin-bottom: 30px;
+  color: var(--text-primary);
+  line-height: 1.8;
+  font-size: 1rem;
+  position: relative;
+  border-right: 5px solid var(--primary);
+}
+
+.developer-bio i {
+  color: var(--primary);
+  margin: 0 8px;
+  opacity: 0.5;
+  font-size: 0.9rem;
+}
+
+/* لیست تماس */
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--light);
+  border-radius: 15px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: var(--transition);
+  border: 1px solid var(--gray-light);
+}
+
+.contact-item:hover {
+  background: var(--primary);
+  color: var(--white);
+  transform: translateX(-5px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 20px rgba(0, 168, 107, 0.15);
+}
+
+.contact-item i:first-child {
+  width: 35px;
+  height: 35px;
+  background: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 1rem;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.contact-item:hover i:first-child {
+  background: var(--white);
+  color: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+.contact-item span {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 500;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact-item.whatsapp i:first-child {
+  color: #25D366;
+}
+
+.contact-item.whatsapp:hover {
+  background: #25D366;
+}
+
+.contact-item.whatsapp:hover i:first-child {
+  color: #25D366;
+}
+
+/* ========== دکمه برگشت به بالا ========== */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  box-shadow: 0 5px 20px rgba(0, 168, 107, 0.4);
+  transition: var(--transition);
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-8px);
+  }
+  60% {
+    transform: translateY(-4px);
+  }
+}
+
+.back-to-top:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(0, 168, 107, 0.6);
+}
+
+/* ========== لودینگ ========== */
+.loading-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--light);
+  color: var(--primary);
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--primary-light);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========== ریسپانسیو ========== */
+@media (max-width: 992px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .developer-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px;
+  }
+  
+  .developer-role {
+    margin: 0 auto 20px;
+  }
+  
+  .contact-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-page {
+    padding: 20px 15px;
+  }
+  
+  .about-page h1 {
+    font-size: 2rem;
+  }
+  
+  .about-tabs {
+    width: 100%;
+    flex-direction: column;
+    border-radius: 20px;
+  }
+  
+  .tab-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .company-header h2 {
+    font-size: 1.8rem;
+  }
+  
+  .company-sub {
+    font-size: 1rem;
+  }
+  
+  .company-description {
+    padding: 30px;
+  }
+  
+  .mission-vision {
+    grid-template-columns: 1fr;
+  }
+  
+  .company-meta {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+  
+  .developer-avatar {
+    width: 180px;
+    height: 180px;
+    font-size: 80px;
+  }
+  
+  .developer-info h2 {
+    font-size: 2rem;
+  }
+  
+  .back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-page h1 {
+    font-size: 1.6rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .company-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .company-description {
+    padding: 25px;
+  }
+  
+  .company-description p {
+    font-size: 0.95rem;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+  
+  .developer-card {
+    padding: 30px 20px;
+  }
+  
+  .developer-avatar {
+    width: 140px;
+    height: 140px;
+    font-size: 60px;
+  }
+  
+  .developer-info h2 {
+    font-size: 1.5rem;
+  }
+  
+  .developer-role {
+    font-size: 0.95rem;
+  }
+  
+  .developer-bio {
+    padding: 20px;
+    font-size: 0.9rem;
+  }
+  
+  .contact-item {
+    padding: 10px 12px;
+  }
+  
+  .contact-item span {
+    font-size: 0.85rem;
+  }
+}
+
+/* ========== حالت تاریک - تنظیمات اضافی ========== */
+.dark-mode .company-description {
+  background: var(--dark-secondary);
+}
+
+.dark-mode .company-description p {
+  color: var(--text-primary);
+}
+
+.dark-mode .company-meta span {
+  background: var(--gray-dark);
+  color: var(--text-primary);
+}
+
+.dark-mode .mission-card,
+.dark-mode .vision-card,
+.dark-mode .value-card,
+.dark-mode .developer-card {
+  background: var(--dark-secondary);
+  border-color: var(--gray-dark);
+}
+
+.dark-mode .mission-card p,
+.dark-mode .vision-card p,
+.dark-mode .value-card p {
+  color: var(--text-secondary);
+}
+
+.dark-mode .developer-role {
+  background: var(--gray-dark);
+  color: var(--secondary);
+}
+
+.dark-mode .developer-bio {
+  background: var(--gray-dark);
+  color: var(--text-primary);
+}
+
+.dark-mode .contact-item {
+  background: var(--gray-dark);
+  border-color: var(--gray-light);
+  color: var(--text-primary);
+}
+
+.dark-mode .contact-item i:first-child {
+  background: var(--dark-secondary);
+  color: var(--primary);
+}
+
+.dark-mode .about-tabs {
+  background: var(--dark-secondary);
+}
+
+.dark-mode .tab-btn {
+  color: var(--text-secondary);
+}
+
+.dark-mode .tab-btn:hover:not(.active) {
+  background: var(--gray-dark);
+  color: var(--primary);
+}

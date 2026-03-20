@@ -1,0 +1,652 @@
+/* ========== متغیرها ========== */
+:root {
+  --primary: #00a86b;
+  --primary-dark: #008f5b;
+  --primary-light: #e8f5e9;
+  --secondary: #ffb347;
+  --secondary-light: #fff3e0;
+  --danger: #ff6b6b;
+  --danger-dark: #e74c3c;
+  --success: #4caf50;
+  --warning: #ff9800;
+  --info: #2196f3;
+  --dark: #1a1a1a;
+  --dark-secondary: #2d2d2d;
+  --light: #f8f9fa;
+  --gray: #6c757d;
+  --gray-light: #e9ecef;
+  --gray-dark: #343a40;
+  --white: #ffffff;
+  --text-primary: #212529;
+  --text-secondary: #495057;
+  --text-muted: #6c757d;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 4px 12px rgba(0, 168, 107, 0.15);
+  --shadow-strong: 0 5px 20px rgba(0, 0, 0, 0.1);
+  --border-radius: 12px;
+  --border-radius-lg: 16px;
+  --transition: all 0.2s ease;
+}
+
+/* ========== حالت تاریک ========== */
+.dark-mode {
+  --light: #1a1a1a;
+  --dark: #ffffff;
+  --gray: #a0aec0;
+  --gray-light: #2d2d2d;
+  --gray-dark: #3d3d3d;
+  --white: #2d2d2d;
+  --text-primary: #f8f9fa;
+  --text-secondary: #ced4da;
+  --text-muted: #adb5bd;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 4px 12px rgba(0, 168, 107, 0.25);
+  --shadow-strong: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ========== کانتینر اصلی ========== */
+.chat-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  max-width: calc(100vw - 40px); /* جلوگیری از بیرون زدگی */
+}
+
+/* ========== دکمه چت با انیمیشن تایپ ========== */
+.chat-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(0,168,107,0.3);
+  transition: width 0.1s ease, transform 0.2s ease;
+  position: relative;
+  min-width: 60px;
+  max-width: 350px; /* حداکثر عرض */
+  width: auto; /* عرض بر اساس محتوا */
+  z-index: 10000;
+  float: right;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: rtl; /* راست‌چین */
+}
+
+.chat-toggle:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0,168,107,0.4);
+}
+
+.chat-toggle i {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-left: 5px; /* فاصله آیکون از متن */
+  order: 2; /* آیکون بعد از متن (سمت راست) */
+}
+
+.chat-typing-text {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 250px;
+  direction: rtl; /* راست‌چین */
+  text-align: right;
+  order: 1; /* متن قبل از آیکون */
+}
+
+.cursor {
+  animation: blink 1s infinite;
+  margin-right: 2px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ========== پنجره چت ========== */
+.chat-window {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 380px;
+  height: 550px;
+  max-width: calc(100vw - 40px); /* جلوگیری از بیرون زدگی */
+  max-height: calc(100vh - 120px); /* جلوگیری از بیرون زدگی عمودی */
+  background: var(--white);
+  border-radius: 15px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.2s ease;
+  z-index: 9998;
+  border: 1px solid var(--gray-light);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== هدر چت ========== */
+.chat-header {
+  background: var(--primary);
+  color: white;
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.chat-header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.chat-header-info h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chat-header-info p {
+  margin: 3px 0 0;
+  font-size: 0.7rem;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.chat-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transition);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chat-close:hover {
+  background: rgba(255,255,255,0.2);
+  transform: rotate(90deg);
+}
+
+/* ========== پیام‌ها ========== */
+.chat-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background: var(--light);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.message-wrapper.bot {
+  justify-content: flex-start;
+}
+
+.message-wrapper.user {
+  justify-content: flex-end;
+}
+
+.bot-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 1rem;
+  flex-shrink: 0;
+  border: 1px solid var(--primary);
+}
+
+.message {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  word-break: break-word;
+  animation: messagePop 0.2s ease;
+}
+
+@keyframes messagePop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.message.bot {
+  background: var(--white);
+  color: var(--text-primary);
+  border-bottom-right-radius: 5px;
+  box-shadow: var(--shadow);
+}
+
+.message.user {
+  background: var(--primary);
+  color: white;
+  border-bottom-left-radius: 5px;
+}
+
+.message-content {
+  margin-bottom: 5px;
+  word-wrap: break-word;
+}
+
+/* لینک‌های سریع در پیام */
+.message-links {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  text-decoration: none;
+  color: white;
+  transition: var(--transition);
+}
+
+.link-btn.whatsapp {
+  background: #25D366;
+}
+
+.link-btn.facebook {
+  background: #4267B2;
+}
+
+.link-btn.youtube {
+  background: #FF0000;
+}
+
+.link-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* سوالات مرتبط در پیام */
+.message-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+/* تایپ کردن */
+.typing-indicator {
+  display: flex;
+  gap: 5px;
+  padding: 5px 0;
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: 0s; }
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}
+
+/* ========== سوالات پیشنهادی بالای کیبورد ========== */
+.chat-suggestions-top {
+  padding: 12px;
+  background: var(--white);
+  border-top: 1px solid var(--gray-light);
+  max-height: 120px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.suggestions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.close-suggestions {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.close-suggestions:hover {
+  background: var(--danger);
+  color: white;
+}
+
+.suggestions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.suggestion-chip {
+  padding: 6px 12px;
+  background: var(--primary-light);
+  border: 1px solid var(--primary);
+  border-radius: 20px;
+  color: var(--primary);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.suggestion-chip:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ========== ورودی ========== */
+.chat-input {
+  display: flex;
+  padding: 10px;
+  background: var(--white);
+  border-top: 1px solid var(--gray-light);
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px 15px;
+  border: 1px solid var(--gray-light);
+  border-radius: 25px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: var(--transition);
+  background: var(--white);
+  color: var(--text-primary);
+  min-width: 0; /* جلوگیری از سرریز شدن */
+}
+
+.chat-input input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0,168,107,0.1);
+}
+
+.chat-input button {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chat-input button:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+.chat-input button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========== ریسپانسیو ========== */
+@media (max-width: 768px) {
+  .chat-container {
+    bottom: 15px;
+    right: 15px;
+  }
+
+  .chat-window {
+    width: 340px;
+    height: 500px;
+    right: 15px;
+    bottom: 85px;
+  }
+
+  .chat-header-info h3 {
+    font-size: 0.9rem;
+  }
+
+  .chat-header-info p {
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-container {
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .chat-toggle {
+    padding: 8px 12px;
+  }
+
+  .chat-window {
+    width: calc(100vw - 30px);
+    max-width: 350px;
+    height: 480px;
+    right: 10px;
+    bottom: 80px;
+  }
+
+  .chat-typing-text {
+    max-width: 180px;
+    font-size: 0.8rem;
+  }
+
+  .message {
+    max-width: 85%;
+    font-size: 0.85rem;
+  }
+
+  .chat-header-info {
+    gap: 5px;
+  }
+
+  .chat-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .chat-window {
+    height: 450px;
+  }
+
+  .chat-typing-text {
+    max-width: 130px;
+  }
+
+  .chat-header-info h3 {
+    font-size: 0.8rem;
+  }
+
+  .chat-header-info p {
+    display: none; /* پنهان کردن متن اضافی در صفحه‌های خیلی کوچک */
+  }
+}
+
+/* حالت لنداسکیپ (افقی) */
+@media (max-height: 600px) and (orientation: landscape) {
+  .chat-window {
+    height: 400px;
+    bottom: 70px;
+  }
+
+  .chat-messages {
+    max-height: 250px;
+  }
+
+  .chat-suggestions-top {
+    max-height: 80px;
+  }
+}
+
+/* ========== حالت تاریک ========== */
+.dark-mode .chat-window {
+  background: var(--dark-secondary);
+  border-color: var(--gray-dark);
+}
+
+.dark-mode .chat-messages {
+  background: #1a1a1a;
+}
+
+.dark-mode .message.bot {
+  background: var(--gray-dark);
+  color: var(--text-primary);
+}
+
+.dark-mode .message.user {
+  background: var(--primary);
+  color: white;
+}
+
+.dark-mode .chat-suggestions-top,
+.dark-mode .chat-input {
+  background: var(--dark-secondary);
+  border-top-color: var(--gray-dark);
+}
+
+.dark-mode .chat-input input {
+  background: var(--gray-dark);
+  border-color: var(--gray-dark);
+  color: var(--text-primary);
+}
+
+.dark-mode .chat-input input::placeholder {
+  color: var(--text-muted);
+}
+
+.dark-mode .suggestion-chip {
+  background: var(--gray-dark);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.dark-mode .suggestion-chip:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.dark-mode .bot-avatar {
+  background: var(--gray-dark);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.dark-mode .chat-header {
+  background: var(--primary-dark);
+}
+
+/* ========== اسکرول‌بار سفارشی ========== */
+.chat-messages::-webkit-scrollbar,
+.chat-suggestions-top::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chat-messages::-webkit-scrollbar-track,
+.chat-suggestions-top::-webkit-scrollbar-track {
+  background: var(--gray-light);
+  border-radius: 10px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb,
+.chat-suggestions-top::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover,
+.chat-suggestions-top::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
